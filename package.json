@@ -1,0 +1,22 @@
+{
+  "name": "gsa-web-app",
+  "version": "0.1.0",
+  "description": "GSA Web Workflow Orchestration Platform (Independent Server + Web Client)",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "dev": "concurrently -k \"pnpm --filter @geniestudio/server dev\" \"pnpm --filter @geniestudio/client dev\"",
+    "dev:server": "pnpm --filter @geniestudio/server dev",
+    "dev:client": "pnpm --filter @geniestudio/client dev",
+    "build": "pnpm -r --sort build",
+    "start": "pnpm --filter @geniestudio/server start",
+    "typecheck": "pnpm -r --sort typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
+

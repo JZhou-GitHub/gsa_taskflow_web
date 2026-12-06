@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "web: dev client (Vite 5174)",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@geniestudio/client",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "web: inspect server (9229)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "cd packages/server && ./node_modules/.bin/tsx --inspect-brk=9229 src/index.ts"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

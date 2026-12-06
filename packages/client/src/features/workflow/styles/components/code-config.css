@@ -1,0 +1,111 @@
+/* 代码节点配置。节点变量只展示上游公开契约，避免把运行 detail 当成业务输入。 */
+
+.workflow-code-config {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+  color: var(--text);
+}
+
+.workflow-code-field {
+  display: flex;
+  max-width: 360px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.workflow-code-required {
+  color: #f04438;
+  font-weight: 700;
+}
+
+.workflow-code-section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid #e4e7ec;
+}
+
+.workflow-code-section-title {
+  position: relative;
+  margin: 0 0 16px;
+  padding-left: 16px;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.workflow-code-section-title::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 22px;
+  border-radius: 999px;
+  background: #2ac5bd;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.workflow-code-row {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+.workflow-code-row--input {
+  grid-template-columns: minmax(180px, 1.4fr) minmax(130px, 0.7fr) minmax(240px, 1fr) 36px;
+}
+
+.workflow-code-row--output {
+  grid-template-columns: minmax(220px, 1fr) minmax(140px, 0.35fr) 36px;
+}
+
+.workflow-code-row .el-input,
+.workflow-code-row .el-select,
+.workflow-code-row .el-cascader {
+  width: 100%;
+}
+
+.workflow-code-row .el-input__wrapper,
+.workflow-code-row .el-select__wrapper,
+.workflow-code-row .el-cascader .el-input__wrapper,
+.workflow-code-field .el-select__wrapper {
+  min-height: 44px;
+}
+
+.workflow-code-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  border-top: 1px solid #e9edf4;
+  border-bottom: 1px solid #e9edf4;
+  background: transparent;
+  color: #5d76d9;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.workflow-code-add:hover {
+  background: #f6f8ff;
+}
+
+@media (max-width: 900px) {
+  .workflow-code-row--input,
+  .workflow-code-row--output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

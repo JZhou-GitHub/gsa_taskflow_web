@@ -1,0 +1,70 @@
+/* DAG 校验面板。归属 WorkflowValidationPanel.vue。 */
+
+.workflow-validation-status {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.workflow-validation-status--ok {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.workflow-validation-status--error {
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.workflow-validation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-validation-list li {
+  margin: 0;
+}
+
+.workflow-validation-item {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.workflow-validation-item:not(:disabled):hover {
+  border-color: var(--brand);
+  background: var(--bg-hover);
+}
+
+.workflow-validation-item:disabled {
+  cursor: default;
+}
+
+.workflow-validation-item strong {
+  flex: 0 0 auto;
+}
+
+.workflow-validation-list__item--error .workflow-validation-item strong {
+  color: var(--error-accent);
+}
+
+.workflow-validation-list__item--warning .workflow-validation-item strong {
+  color: var(--warning-text);
+}

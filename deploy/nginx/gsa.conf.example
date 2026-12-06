@@ -1,0 +1,45 @@
+# GSA：编排中心独立子应用。
+# 要求前端 Vite base、Express GSA_API_PREFIX、WS GSA_WS_PATH 与本文件一致。
+# 默认后端：127.0.0.1:3001；生产环境请替换为实际 GSA Server 地址。
+
+# 业务 API：proxy_pass 不带 URI，完整保留 /orchestration/gsa/api/*。
+location /orchestration/gsa/api/ {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 60s;
+}
+
+# WebSocket：浏览器会携带 NEXBOT_SID，租户/项目通过 query 传递。
+location = /orchestration/gsa/ws {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+}
+
+# 前端静态资源与 SPA fallback。GSA Server 已按 /orchestration/gsa 托管 client/dist。
+location /orchestration/gsa/ {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+
+# 如果静态文件由 Nginx 直接托管，可改用以下形式，并保持 GSA Server 的 API/WS 不变：
+# location /orchestration/gsa/ {
+#     alias /srv/gsa/client/dist/;
+#     index index.html;
+#     try_files $uri $uri/ /orchestration/gsa/index.html;
+# }

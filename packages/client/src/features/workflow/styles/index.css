@@ -1,0 +1,14 @@
+@import "./shared.css";
+@import "./page.css";
+@import "./components/canvas-edge.css";
+@import "./components/canvas-node.css";
+@import "./components/code-config.css";
+@import "./components/config-panel.css";
+@import "./components/end-effector.css";
+@import "./components/force-control.css";
+@import "./components/high-precision-navigation.css";
+@import "./components/motion.css";
+@import "./components/mqtt.css";
+@import "./components/palette.css";
+@import "./components/validation.css";
+@import "./components/yaml.css";

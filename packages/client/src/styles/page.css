@@ -1,0 +1,98 @@
+/* 通用页面区块：标题、操作区、网格卡片。多页面复用，由 main.ts 全局引入。 */
+
+.page-section {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 18px);
+}
+
+.compact-section {
+  max-width: 720px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+
+.section-header > * {
+  min-width: 0;
+}
+
+.section-header h1,
+.compact-section h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.section-header p,
+.compact-section p {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--text-subtle);
+  line-height: 1.6;
+}
+
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.search-input {
+  width: min(220px, 100%);
+}
+
+/* 分页条：与应用表格保持左右对齐，右对齐避免和表格操作列视觉冲突。 */
+.table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.milestone-item {
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.milestone-item strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.milestone-item span {
+  color: var(--text-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+  .section-header {
+    align-items: stretch;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+}

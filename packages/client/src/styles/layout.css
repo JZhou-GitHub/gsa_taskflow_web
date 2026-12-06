@@ -1,0 +1,258 @@
+/* 应用骨架：侧边栏 / 导航 / 顶栏。归属 AppLayout.vue，由 main.ts 全局引入。 */
+
+.app-shell {
+  display: grid;
+  height: 100vh;
+  min-height: 0;
+  grid-template-columns: clamp(220px, 16vw, 260px) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.app-shell--no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-sidebar {
+  display: flex;
+  height: 100vh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.brand-block {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(14px, 2vh, 20px) 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  margin-top: 2px;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+
+.nav-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(10px, 1.6vh, 14px) 12px;
+  scrollbar-gutter: stable;
+}
+
+.nav-menu {
+  width: 100%;
+  border-right: 0;
+  background: transparent;
+}
+
+.nav-menu :deep(.el-menu-item),
+.nav-menu :deep(.el-sub-menu__title) {
+  height: 38px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  line-height: 38px;
+}
+
+.nav-menu :deep(.el-sub-menu .el-menu-item) {
+  height: 34px;
+  min-width: 0;
+  margin-left: 18px;
+  padding-left: 14px !important;
+  font-size: 13px;
+  line-height: 34px;
+}
+
+.nav-menu :deep(.el-menu-item:hover),
+.nav-menu :deep(.el-sub-menu__title:hover) {
+  background: var(--brand-bg-hover);
+}
+
+.nav-menu :deep(.el-menu-item.is-active) {
+  background: var(--brand-bg-active);
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+
+.nav-menu :deep(.el-sub-menu.is-active > .el-sub-menu__title) {
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+
+.nav-menu :deep(.el-menu) {
+  border-right: 0;
+  background: transparent;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: clamp(40px, 6vh, 48px);
+  padding: 0 clamp(14px, 1.4vw, 20px);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-subtle);
+  font-size: 13px;
+}
+
+.app-main {
+  display: flex;
+  min-width: 0;
+  height: 100vh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: clamp(52px, 7vh, 63px);
+  padding: 0 clamp(16px, 2vw, 28px);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.topbar-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-toggle-button {
+  min-width: 76px;
+}
+
+.topbar-subtitle {
+  margin-top: 4px;
+  color: var(--text-subtle);
+  font-size: 13px;
+}
+
+.runtime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 360px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.content-surface {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--bg-surface);
+}
+
+.content-surface--editor {
+  overflow: hidden;
+  padding: 0;
+}
+
+.context-pill {
+  max-width: 320px;
+  overflow: hidden;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  outline: none;
+}
+
+.user-trigger:hover {
+  background: var(--brand-bg-hover);
+}
+
+.user-account {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-role {
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+
+.nav-empty {
+  padding: 18px 12px;
+  color: var(--text-subtle);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-height: 760px) {
+  .brand-block {
+    padding: 12px 10px;
+  }
+
+  .nav-menu :deep(.el-menu-item),
+  .nav-menu :deep(.el-sub-menu__title) {
+    height: 34px;
+    line-height: 34px;
+  }
+
+  .nav-menu :deep(.el-sub-menu .el-menu-item) {
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .topbar {
+    min-height: 50px;
+  }
+}

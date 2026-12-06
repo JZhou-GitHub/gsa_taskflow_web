@@ -1,0 +1,38 @@
+.workflow-qr-pose-config {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.workflow-qr-pose-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  gap: 8px;
+  width: 100%;
+}
+
+.workflow-qr-pose-meta {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--el-fill-color-lighter);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 6px;
+}
+
+.workflow-qr-pose-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-qr-pose-error {
+  margin: 0;
+  color: var(--el-color-danger);
+  font-size: 12px;
+  line-height: 1.4;
+}

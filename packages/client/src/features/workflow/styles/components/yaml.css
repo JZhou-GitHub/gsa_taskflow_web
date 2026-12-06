@@ -1,0 +1,27 @@
+/* taskflow YAML 预览面板。归属 WorkflowYamlPanel.vue。 */
+
+.workflow-yaml-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workflow-yaml-header .workflow-panel-title {
+  margin-bottom: 0;
+}
+
+.workflow-yaml-preview {
+  max-height: 420px;
+  margin: 12px 0 0;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #111827;
+  color: #e5e7eb;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre;
+}

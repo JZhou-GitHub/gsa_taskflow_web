@@ -1,0 +1,121 @@
+/* 节点配置面板（抽屉容器 + 当前节点可编辑字段）。归属 WorkflowConfigPanel.vue。
+   基础盒模型（padding/background）见 workflow-shared.css，这里只管抽屉定位与展开过渡。 */
+
+.workflow-config-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  width: min(380px, 48%);
+  overflow-y: auto;
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition:
+    opacity 160ms ease,
+    transform 180ms ease;
+  visibility: hidden;
+}
+
+.workflow-config-panel--open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.workflow-config-panel--motion {
+  width: min(800px, calc(100% - 24px));
+}
+
+.workflow-config-panel--code {
+  width: min(920px, calc(100% - 24px));
+}
+
+.workflow-config-panel--condition {
+  width: min(1040px, calc(100% - 24px));
+}
+
+.workflow-config-panel--high-precision-navigation {
+  width: min(860px, calc(100% - 24px));
+}
+
+.workflow-config-header {
+  position: sticky;
+  top: -16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -16px -16px 12px;
+  padding: 12px 12px 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.workflow-config-header .workflow-panel-title {
+  margin-bottom: 0;
+}
+
+.workflow-config-title {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.workflow-config-title-text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-config-title-edit {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.workflow-config-title-edit:hover {
+  color: var(--info-accent);
+}
+
+.workflow-config-title-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.workflow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workflow-field-hint {
+  margin-top: 6px;
+  color: var(--text-subtle);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.workflow-code-input textarea {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.workflow-empty-config {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+  color: var(--text-subtle);
+}

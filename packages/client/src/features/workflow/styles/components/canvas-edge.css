@@ -1,0 +1,40 @@
+/* 画布连线。归属 WorkflowCanvasEdge.vue。 */
+
+.workflow-canvas-edge-path {
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+
+.workflow-canvas-edge-path--selected {
+  stroke: var(--error-accent);
+  stroke-width: 2.5;
+}
+
+.workflow-edge-delete {
+  position: absolute;
+  z-index: 8;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--error-border);
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-node);
+  color: var(--error-accent);
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.workflow-edge-delete:hover,
+.workflow-edge-delete:focus-visible {
+  border-color: var(--error-accent);
+  background: var(--error-bg);
+  outline: none;
+}
+
+.workflow-edge-delete .el-icon {
+  font-size: 15px;
+}

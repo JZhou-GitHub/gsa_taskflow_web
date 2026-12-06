@@ -1,0 +1,29 @@
+{
+  "name": "@geniestudio/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@geniestudio/shared": "workspace:*",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue-flow/core": "^1.47.0",
+    "element-plus": "^2.9.1",
+    "pinia": "^2.3.0",
+    "three": "^0.185.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

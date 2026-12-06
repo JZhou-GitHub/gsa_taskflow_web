@@ -1,0 +1,95 @@
+:root {
+  /* 中性文字色阶 */
+  --text-strong: #1d2939;
+  --text: #344054;
+  --text-muted: #475467;
+  --text-subtle: #667085;
+  --text-faint: #98a2b3;
+
+  /* 中性背景 */
+  --bg-app: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f9fafb;
+  --bg-hover: #f0f9f6;
+
+  /* 中性边框 */
+  --border: #d8dee8;
+  --border-subtle: #edf0f5;
+  --border-input: #d0d5dd;
+
+  /* 品牌主色 */
+  --brand: #1f8a70;
+  --brand-strong: #136f5b;
+  --brand-bg-active: #dff3ed;
+  --brand-bg-hover: #f0f4f3;
+
+  /* 语义：成功 */
+  --success-border: #bbf7d0;
+  --success-bg: #f0fdf4;
+  --success-text: #166534;
+  /* 语义：错误 */
+  --error-border: #fecaca;
+  --error-bg: #fef2f2;
+  --error-bg-soft: #fff7f7;
+  --error-text: #991b1b;
+  --error-accent: #b42318;
+  /* 语义：信息 */
+  --info-border: #bfdbfe;
+  --info-bg: #eff6ff;
+  --info-text: #1d4ed8;
+  --info-accent: #2563eb;
+  /* 语义：警告 */
+  --warning-border: #fed7aa;
+  --warning-bg: #fff7ed;
+  --warning-text: #b54708;
+
+  /* 运动轴色 */
+  --axis-x: #f04438;
+  --axis-y: #16a34a;
+  --axis-z: #1d4ed8;
+  --axis-joint: #475467;
+
+  /* 圆角 / 阴影 */
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --shadow-node: 0 6px 18px rgb(16 24 40 / 8%);
+  --shadow-panel: -16px 0 36px rgb(16 24 40 / 14%);
+
+  color: var(--text-strong);
+  background: var(--bg-app);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  min-width: 960px;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}

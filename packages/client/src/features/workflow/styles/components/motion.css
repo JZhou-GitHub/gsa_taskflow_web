@@ -1,0 +1,260 @@
+/* 运动规划节点配置。归属 WorkflowMotionConfig.vue。 */
+
+.workflow-motion-config {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}
+
+.workflow-motion-required {
+  color: #f04438;
+  font-weight: 700;
+}
+
+/* 顶部部位开关：勾选哪个部位才显示哪张卡片。 */
+.workflow-motion-part-switches {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.workflow-motion-part-switches .el-checkbox {
+  font-size: 12px;
+}
+
+.workflow-motion-part-switches .el-checkbox__label {
+  font-size: 12px;
+}
+
+.workflow-motion-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 每个已启用部位一张卡片，单行网格：部位名 | 控制类型 | 数值区 | 绑定按钮。
+   --el-component-size 压缩卡片内 Element Plus 控件（下拉/输入框）高度。 */
+.workflow-motion-card {
+  display: grid;
+  grid-template-columns: 36px 104px minmax(0, 1fr);
+  gap: 6px;
+  align-items: end;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  --el-component-size: 26px;
+}
+
+.workflow-motion-part-name {
+  margin-bottom: 6px;
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.workflow-motion-control-select {
+  width: 100%;
+}
+
+/* 卡片内所有控件统一 26px 高度：控制类型下拉、数值输入框、绑定（引用节点）下拉。
+   Element Plus 的 .el-select__wrapper 写死 min-height:32px 且不消费 --el-component-size，
+   必须显式覆盖 height 才能压到 26px。 */
+.workflow-motion-card .el-select .el-select__wrapper {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.workflow-motion-card .el-select .el-select__input {
+  font-size: 12px;
+}
+
+.workflow-motion-card .el-input-number .el-input__wrapper {
+  height: 26px;
+  min-height: 26px;
+}
+
+.workflow-motion-card .el-input-number .el-input__inner {
+  font-size: 12px;
+}
+
+.workflow-motion-values {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workflow-motion-values--7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 30px 30px;
+}
+
+.workflow-motion-values--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 30px 30px;
+}
+
+/* -nobind：该部位不显示绑定图标，末尾只保留一个 30px 图标列（获取当前位姿）。 */
+.workflow-motion-values--7-nobind {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 30px;
+}
+
+.workflow-motion-values--5-nobind {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 30px;
+}
+
+.workflow-motion-values--binding {
+  grid-template-columns: minmax(0, 1fr) 30px 30px;
+}
+
+.workflow-motion-value {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.workflow-motion-axis {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workflow-motion-axis--x {
+  color: var(--axis-x);
+}
+
+.workflow-motion-axis--y {
+  color: var(--axis-y);
+}
+
+.workflow-motion-axis--z {
+  color: var(--axis-z);
+}
+
+.workflow-motion-axis--joint {
+  color: var(--axis-joint);
+}
+
+.workflow-motion-value .el-input-number {
+  width: 100%;
+}
+
+/* 数值输入框：字体缩小一号并压缩内边距，保证 88px 宽的格子能完整显示小数点后四位。 */
+.workflow-motion-value .el-input-number .el-input__wrapper {
+  padding-left: 6px;
+}
+
+.workflow-motion-value .el-input-number .el-input__inner {
+  font-size: 12px;
+}
+
+/* 步进按钮（右侧上下箭头）收窄到 20px，给数值输入区留出更多宽度。 */
+.workflow-motion-value .el-input-number.is-controls-right .el-input-number__increase,
+.workflow-motion-value .el-input-number.is-controls-right .el-input-number__decrease {
+  width: 20px;
+}
+
+.workflow-motion-value .el-input-number.is-controls-right .el-input__wrapper {
+  padding-right: 24px;
+}
+
+/* 数值区末尾的两个操作图标：获取当前位姿 + 绑定变量。
+   覆盖 el-button 默认 32px，压到 26px 与行内控件等高并底部对齐。 */
+.workflow-motion-pose-button,
+.workflow-motion-map-button {
+  align-self: end;
+  height: 26px;
+  width: 26px;
+  margin-bottom: 0;
+  padding: 0;
+  color: var(--text-faint);  
+  margin-left: 0px !important;
+}
+
+/* 获取当前位姿图标用蓝色强调，方便在行内快速定位。 */
+.workflow-motion-pose-button {
+  color: var(--info-accent);
+}
+
+/* 已绑定上游变量时的激活态提示。 */
+.workflow-motion-map-button--active {
+  color: var(--brand);
+}
+
+.workflow-motion-binding-select {
+  min-width: 0;
+}
+
+.workflow-motion-binding-select .el-select {
+  width: 100%;
+}
+
+/* 绑定点位失效：下拉框红色边框提示，配合悬停文案，不额外占用行高。 */
+.workflow-motion-binding-select--invalid .el-select__wrapper {
+  box-shadow: 0 0 0 1px #f04438 inset;
+}
+
+.workflow-motion-advanced {
+  border-top: 1px solid #e4e7ec;
+}
+
+.workflow-motion-advanced-header {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #e4e7ec;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workflow-motion-advanced-header span {
+  position: relative;
+  padding-left: 16px;
+}
+
+.workflow-motion-advanced-header span::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2ac5bd;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.workflow-motion-advanced-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.workflow-motion-advanced-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.workflow-motion-advanced-field .el-input-number {
+  width: 100%;
+}
+
+.workflow-motion-advanced-field .el-slider {
+  width: 100%;
+}

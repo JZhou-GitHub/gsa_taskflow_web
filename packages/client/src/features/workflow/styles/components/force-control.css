@@ -1,0 +1,166 @@
+/* 位姿调整-力控节点配置。归属 WorkflowForceControlConfig.vue。 */
+
+.workflow-force-config {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--text);
+}
+
+.workflow-force-note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.workflow-force-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.workflow-force-section--divider {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.workflow-force-arm-switch {
+  display: flex;
+  gap: 28px;
+}
+
+.workflow-force-label,
+.workflow-force-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.workflow-force-required {
+  color: #f04438;
+  font-weight: 700;
+}
+
+.workflow-force-direction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(82px, 1fr));
+  gap: 12px;
+  max-width: 360px;
+}
+
+.workflow-force-direction-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workflow-force-axis {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workflow-force-axis--x {
+  color: var(--axis-x);
+}
+
+.workflow-force-axis--y {
+  color: var(--axis-y);
+}
+
+.workflow-force-axis--z {
+  color: var(--axis-z);
+}
+
+.workflow-force-direction-field .el-input-number,
+.workflow-force-field .el-input-number {
+  width: 100%;
+}
+
+.workflow-force-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workflow-force-method-button {
+  min-width: 0;
+  min-height: 38px;
+  border: 2px solid #d9dee8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #4f5665;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.workflow-force-method-button--active {
+  border-color: #9bb1ff;
+  background: #eef2ff;
+  box-shadow: 0 0 0 1px rgba(64, 98, 255, 0.18);
+  color: #164bff;
+}
+
+.workflow-force-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.workflow-force-field .el-input-number .el-input__inner {
+  text-align: center;
+}
+
+.workflow-force-advanced {
+  border-top: 1px solid #e4e7ec;
+}
+
+.workflow-force-advanced-header {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #e4e7ec;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workflow-force-advanced-header span {
+  position: relative;
+  padding-left: 18px;
+}
+
+.workflow-force-advanced-header span::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 20px;
+  border-radius: 999px;
+  background: #2ac5bd;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.workflow-force-advanced-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 22px;
+}

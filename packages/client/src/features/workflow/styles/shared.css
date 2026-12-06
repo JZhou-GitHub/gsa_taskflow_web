@@ -1,0 +1,24 @@
+/* 工作台侧栏多个 panel 共享的标题与上间距。被 palette/config/validation/mqtt/yaml 组件共同引用。 */
+
+.workflow-panel-title {
+  margin-bottom: 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.workflow-validation-panel,
+.workflow-mqtt-panel,
+.workflow-yaml-panel {
+  margin-top: 18px;
+}
+
+/* 节点库侧栏与配置面板共享的基础盒模型 */
+.workflow-palette,
+.workflow-config-panel {
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  padding: 16px;
+  background: var(--bg-surface);
+}

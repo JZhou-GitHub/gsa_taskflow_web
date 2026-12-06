@@ -1,0 +1,101 @@
+/* 联调面板（MQTT）。归属 WorkflowMqttPanel.vue。 */
+
+.workflow-mqtt-status {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workflow-mqtt-status small {
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-mqtt-status--connected {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.workflow-mqtt-status--error {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.workflow-mqtt-form {
+  margin-top: 12px;
+}
+
+.workflow-mqtt-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.workflow-mqtt-actions .el-button {
+  width: 100%;
+  margin-left: 0;
+}
+
+.workflow-mqtt-events {
+  display: flex;
+  max-height: 220px;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  overflow: auto;
+}
+
+.workflow-mqtt-empty,
+.workflow-mqtt-event {
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.workflow-mqtt-event {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 8px;
+}
+
+.workflow-mqtt-event span {
+  color: var(--text-subtle);
+}
+
+.workflow-mqtt-event strong {
+  min-width: 0;
+  color: var(--text);
+}
+
+.workflow-mqtt-event small {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow-mqtt-event--error {
+  border-color: var(--error-border);
+  background: var(--error-bg-soft);
+}
+
+.workflow-mqtt-event--error strong,
+.workflow-mqtt-event--error small {
+  color: var(--error-text);
+}

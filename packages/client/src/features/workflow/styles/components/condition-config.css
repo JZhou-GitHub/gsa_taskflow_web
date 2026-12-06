@@ -1,0 +1,228 @@
+/* 条件判断配置。每个分支只维护客户端编排结构，执行语义等后续 Taskflow 协议接入。 */
+
+.workflow-condition-config {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: -12px -16px 0;
+  color: var(--text);
+}
+
+.workflow-condition-toolbar {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #e8edf5;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.workflow-condition-add-branch {
+  display: inline-flex;
+  min-width: 100px;
+  height: 30px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid #d8deeb;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workflow-condition-add-branch:hover,
+.workflow-condition-add-branch:focus-visible {
+  border-color: #b7c2d8;
+  color: #1f2937;
+  outline: none;
+}
+
+.workflow-condition-branches {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 10px 16px 0;
+}
+
+.workflow-condition-branch {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.workflow-condition-branch + .workflow-condition-branch {
+  padding-top: 12px;
+}
+
+.workflow-condition-branch-header {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  grid-template-columns: 22px minmax(120px, 1fr) auto;
+}
+
+.workflow-condition-branch-grip {
+  width: 14px;
+  height: 21px;
+  background-image: radial-gradient(circle, #2fc7c0 1.6px, transparent 1.8px);
+  background-size: 7px 7px;
+}
+
+.workflow-condition-branch-title {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 2px;
+  justify-self: start;
+}
+
+.workflow-condition-branch-name {
+  flex: 0 0 auto;
+}
+
+.workflow-condition-branch-name .el-input__wrapper {
+  min-height: 26px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workflow-condition-branch-name .el-input__inner {
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.workflow-condition-branch-title .el-button {
+  width: 24px;
+  height: 24px;
+  color: #b2b9c8;
+  font-size: 14px;
+}
+
+.workflow-condition-branch-title .el-button:hover {
+  color: #f04438;
+}
+
+.workflow-condition-logic-toggle {
+  display: inline-flex;
+  min-width: 166px;
+  height: 28px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5d76d9;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.workflow-condition-logic-toggle:hover,
+.workflow-condition-logic-toggle:focus-visible {
+  background: #f2f5ff;
+  outline: none;
+}
+
+.workflow-condition-rule-list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workflow-condition-rule-row {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: minmax(160px, 1.4fr) minmax(112px, 0.8fr) minmax(160px, 1.4fr) 28px;
+  padding: 6px 8px;
+  border: 1px solid #e8edf5;
+  border-radius: 4px;
+  background: #f8faff;
+}
+
+.workflow-condition-rule-row .el-input,
+.workflow-condition-rule-row .el-select {
+  width: 100%;
+}
+
+.workflow-condition-rule-row .el-input__wrapper,
+.workflow-condition-rule-row .el-select__wrapper {
+  min-height: 30px;
+}
+
+.workflow-condition-rule-row .el-input__inner,
+.workflow-condition-rule-row .el-select__placeholder,
+.workflow-condition-rule-row .el-select__selected-item {
+  font-size: 13px;
+}
+
+.workflow-condition-rule-row .el-button {
+  width: 24px;
+  height: 24px;
+  color: #b2b9c8;
+  font-size: 14px;
+}
+
+.workflow-condition-rule-row .el-button:hover {
+  color: #f04438;
+}
+
+.workflow-condition-rule-row .el-button.is-disabled,
+.workflow-condition-rule-row .el-button.is-disabled:hover {
+  color: #c8cfdd;
+  cursor: not-allowed;
+}
+
+.workflow-condition-add-rule {
+  display: inline-flex;
+  width: 100%;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #5d76d9;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workflow-condition-add-rule:hover,
+.workflow-condition-add-rule:focus-visible {
+  background: #f6f8ff;
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .workflow-condition-branch-header {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .workflow-condition-logic-toggle {
+    justify-content: flex-start;
+    grid-column: 2;
+  }
+
+  .workflow-condition-rule-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
